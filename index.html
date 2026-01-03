@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Words - Fill in the Blank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #4a90e2;
+            --accent: #f39c12;
+            --success: #27ae60;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --border: #d1d5db;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .setup-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        .setup-section {
+            margin-bottom: 30px;
+        }
+
+        .setup-label {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .select-dropdown {
+            width: 100%;
+            padding: 15px 20px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1.05rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-dropdown:hover,
+        .select-dropdown:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .direction-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .direction-btn {
+            padding: 20px;
+            border: 3px solid var(--border);
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .direction-btn:hover {
+            border-color: var(--secondary);
+            background: #f0f7ff;
+            transform: translateY(-2px);
+        }
+
+        .direction-btn.selected {
+            border-color: var(--secondary);
+            background: var(--secondary);
+            color: white;
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .exercise-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: none;
+        }
+
+        .exercise-card.active {
+            display: block;
+        }
+
+        .exercise-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .exercise-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .exercise-info {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .question-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .question-label {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px 15px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .answer-input.correct {
+            border-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .answer-input.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.3);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .results h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .retry-btn {
+            background: white;
+            color: var(--primary);
+        }
+
+        .retry-btn:hover {
+            background: #f3f4f6;
+            transform: translateY(-2px);
+        }
+
+        .new-category-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .new-category-btn:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .direction-options {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✍️ Fill in the Blank</h1>
+            <p class="subtitle">Practice Function Words</p>
+        </div>
+
+        <div class="setup-card" id="setupCard">
+            <div class="setup-section">
+                <label class="setup-label">1. בחר קטגוריה:</label>
+                <select class="select-dropdown" id="categorySelect">
+                    <option value="">-- בחר קטגוריה --</option>
+                    <option value="original">מילים בסיסיות (4 מילים)</option>
+                    <option value="sequencing">Sequencing - סדר (12 מילים)</option>
+                    <option value="adding">Adding - הוספה (6 מילים)</option>
+                    <option value="contrast">Contrast - ניגוד (7 מילים)</option>
+                    <option value="causeEffect">Cause & Effect - סיבה ותוצאה (6 מילים)</option>
+                    <option value="clarifying">Clarifying - הבהרה (6 מילים)</option>
+                    <option value="emphasis">Emphasis - הדגשה (5 מילים)</option>
+                </select>
+            </div>
+
+            <div class="setup-section">
+                <label class="setup-label">2. בחר כיוון:</label>
+                <div class="direction-options">
+                    <div class="direction-btn" id="hebToEngBtn" onclick="selectDirection('hebToEng')">
+                        מעברית לאנגלית 🇮🇱 → 🇬🇧
+                    </div>
+                    <div class="direction-btn" id="engToHebBtn" onclick="selectDirection('engToHeb')">
+                        מאנגלית לעברית 🇬🇧 → 🇮🇱
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-btn" id="startBtn" onclick="startExercise()" disabled>
+                התחל תרגול
+            </button>
+        </div>
+
+        <div class="exercise-card" id="exerciseCard">
+            <div class="exercise-header">
+                <h2 class="exercise-title" id="exerciseTitle"></h2>
+                <p class="exercise-info" id="exerciseInfo"></p>
+            </div>
+
+            <div id="questionsContainer"></div>
+
+            <button class="submit-btn" onclick="submitAnswers()">בדוק תשובות</button>
+
+            <div class="results" id="results">
+                <h3>תוצאות</h3>
+                <div class="score" id="scoreDisplay"></div>
+                <p id="scoreMessage"></p>
+                <div class="action-buttons">
+                    <button class="action-btn retry-btn" onclick="retryExercise()">נסה שוב</button>
+                    <button class="action-btn new-category-btn" onclick="chooseNewCategory()">בחר קטגוריה אחרת</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const words = {
+            original: [
+                { english: "crucial", hebrew: "מכריע, חיוני" },
+                { english: "phrase", hebrew: "ביטוי" },
+                { english: "relatively", hebrew: "יחסית" },
+                { english: "elementary", hebrew: "יסודי" }
+            ],
+            sequencing: [
+                { english: "first", hebrew: "ראשון/ראשית" },
+                { english: "to begin with", hebrew: "להתחיל עם" },
+                { english: "initially", hebrew: "בהתחלה" },
+                { english: "then", hebrew: "אז, לאחר מכן" },
+                { english: "next", hebrew: "הבא/לאחר מכן" },
+                { english: "afterwards", hebrew: "אחר כך/מאוחר יותר" },
+                { english: "later", hebrew: "מאוחר יותר" },
+                { english: "finally", hebrew: "לבסוף" },
+                { english: "eventually", hebrew: "בסופו של דבר" },
+                { english: "in the end", hebrew: "בסוף" },
+                { english: "meanwhile", hebrew: "בינתיים" },
+                { english: "subsequently", hebrew: "לאחר מכן/בהמשך" }
+            ],
+            adding: [
+                { english: "moreover", hebrew: "יתר על כן/יותר מזה" },
+                { english: "furthermore", hebrew: "יתר על כן" },
+                { english: "in addition", hebrew: "בנוסף לכך" },
+                { english: "also", hebrew: "גם" },
+                { english: "as well as", hebrew: "כמו גם" },
+                { english: "not only... but also", hebrew: "לא רק... אלא גם" }
+            ],
+            contrast: [
+                { english: "however", hebrew: "אולם" },
+                { english: "although", hebrew: "למרות ש" },
+                { english: "even though", hebrew: "למרות ש/אף ש" },
+                { english: "on the other hand", hebrew: "מצד שני" },
+                { english: "in contrast", hebrew: "בניגוד לכך" },
+                { english: "nevertheless", hebrew: "בכל זאת/אף על פי כן" },
+                { english: "whereas", hebrew: "בעוד ש" }
+            ],
+            causeEffect: [
+                { english: "therefore", hebrew: "לכן" },
+                { english: "as a result", hebrew: "כתוצאה מכך" },
+                { english: "consequently", hebrew: "כתוצאה מכך/לפיכך" },
+                { english: "because", hebrew: "בגלל ש/מכיוון ש" },
+                { english: "since", hebrew: "מכיוון ש/מאז" },
+                { english: "thus", hebrew: "לכן/כך" }
+            ],
+            clarifying: [
+                { english: "in other words", hebrew: "במילים אחרות" },
+                { english: "that is to say", hebrew: "כלומר" },
+                { english: "for example", hebrew: "לדוגמה" },
+                { english: "for instance", hebrew: "למשל" },
+                { english: "specifically", hebrew: "באופן ספציפי/ספציפית" },
+                { english: "to illustrate", hebrew: "כדי להמחיש" }
+            ],
+            emphasis: [
+                { english: "clearly", hebrew: "ברור ש/בבירור" },
+                { english: "significantly", hebrew: "משמעותית" },
+                { english: "indeed", hebrew: "אכן" },
+                { english: "above all", hebrew: "מעל לכל/בעיקר" },
+                { english: "especially", hebrew: "במיוחד" }
+            ]
+        };
+
+        const categoryNames = {
+            original: "מילים בסיסיות",
+            sequencing: "Sequencing - סדר",
+            adding: "Adding - הוספה",
+            contrast: "Contrast - ניגוד",
+            causeEffect: "Cause & Effect - סיבה ותוצאה",
+            clarifying: "Clarifying - הבהרה",
+            emphasis: "Emphasis - הדגשה"
+        };
+
+        let selectedCategory = null;
+        let selectedDirection = null;
+        let currentWords = [];
+
+        function selectDirection(direction) {
+            selectedDirection = direction;
+            
+            document.getElementById('hebToEngBtn').classList.remove('selected');
+            document.getElementById('engToHebBtn').classList.remove('selected');
+            
+            if (direction === 'hebToEng') {
+                document.getElementById('hebToEngBtn').classList.add('selected');
+            } else {
+                document.getElementById('engToHebBtn').classList.add('selected');
+            }
+            
+            updateStartButton();
+        }
+
+        function updateStartButton() {
+            const category = document.getElementById('categorySelect').value;
+            const startBtn = document.getElementById('startBtn');
+            
+            if (category && selectedDirection) {
+                startBtn.disabled = false;
+            } else {
+                startBtn.disabled = true;
+            }
+        }
+
+        document.getElementById('categorySelect').addEventListener('change', function() {
+            selectedCategory = this.value;
+            updateStartButton();
+        });
+
+        function normalizeText(text) {
+            return text.toLowerCase().trim().replace(/\s+/g, ' ');
+        }
+
+        function isAnswerCorrect(userAnswer, correctAnswer) {
+            const normalized1 = normalizeText(userAnswer);
+            const normalized2 = normalizeText(correctAnswer);
+            
+            // If exact match, it's correct
+            if (normalized1 === normalized2) {
+                return true;
+            }
+            
+            // Split by "/" or "," for multiple acceptable answers
+            const acceptableAnswers = normalized2.split(/[\/,]/).map(a => a.trim());
+            
+            // Check if user answer matches any acceptable answer
+            for (let acceptable of acceptableAnswers) {
+                if (normalized1 === acceptable) {
+                    return true;
+                }
+                
+                // Very lenient spelling check - allow for typos
+                if (isSimilar(normalized1, acceptable)) {
+                    return true;
+                }
+            }
+            
+            // Special handling for Hebrew answers with similar meanings
+            if (checkHebrewSimilarity(normalized1, normalized2)) {
+                return true;
+            }
+            
+            return false;
+        }
+
+        function checkHebrewSimilarity(answer1, answer2) {
+            // Common Hebrew variations that should be accepted
+            const hebrewEquivalents = [
+                ['יתר על כן', 'יתרה מזאת', 'יותר מזה'],
+                ['למרות ש', 'אף ש', 'למרות שה', 'אף שה'],
+                ['לכן', 'כך'],
+                ['בגלל ש', 'מכיוון ש'],
+                ['לאחר מכן', 'בהמשך', 'אחר כך'],
+                ['כמו גם', 'וגם'],
+                ['מעל לכל', 'בעיקר'],
+                ['באופן ספציפי', 'ספציפית'],
+                ['ברור ש', 'בבירור'],
+                ['כתוצאה מכך', 'לפיכך'],
+                ['למען האמת', 'למען הדיוק'],
+                ['אולם', 'עם זאת'],
+                ['בכל זאת', 'אף על פי כן'],
+                ['בניגוד לכך', 'לעומת זאת'],
+                ['במילים אחרות', 'כלומר', 'דהיינו'],
+                ['לדוגמה', 'למשל'],
+                ['ראשון', 'ראשית'],
+                ['הבא', 'לאחר מכן'],
+                ['מאוחר יותר', 'אחר כך']
+            ];
+            
+            // Check if both answers are in the same equivalence group
+            for (let group of hebrewEquivalents) {
+                const found1 = group.some(phrase => answer1.includes(phrase) || phrase.includes(answer1));
+                const found2 = group.some(phrase => answer2.includes(phrase) || phrase.includes(answer2));
+                
+                if (found1 && found2) {
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        function isSimilar(str1, str2) {
+            // Very lenient - allow for single character differences
+            const len1 = str1.length;
+            const len2 = str2.length;
+            
+            // If lengths are very different, not similar
+            if (Math.abs(len1 - len2) > 3) {
+                return false;
+            }
+            
+            // Count matching characters at same positions
+            const minLength = Math.min(len1, len2);
+            let matches = 0;
+            
+            for (let i = 0; i < minLength; i++) {
+                if (str1[i] === str2[i]) {
+                    matches++;
+                }
+            }
+            
+            // Very lenient threshold - 85% similarity
+            // This means "as wel as" will match "as well as" (only 1 letter difference)
+            const similarity = matches / Math.max(len1, len2);
+            
+            if (similarity >= 0.85) {
+                return true;
+            }
+            
+            // Also check Levenshtein distance for more flexible matching
+            const distance = levenshteinDistance(str1, str2);
+            const maxLength = Math.max(len1, len2);
+            
+            // Allow up to 2 character edits for words up to 15 chars
+            // Allow up to 3 character edits for longer words
+            const allowedDistance = maxLength <= 15 ? 2 : 3;
+            
+            return distance <= allowedDistance;
+        }
+
+        function levenshteinDistance(str1, str2) {
+            const matrix = [];
+            
+            for (let i = 0; i <= str2.length; i++) {
+                matrix[i] = [i];
+            }
+            
+            for (let j = 0; j <= str1.length; j++) {
+                matrix[0][j] = j;
+            }
+            
+            for (let i = 1; i <= str2.length; i++) {
+                for (let j = 1; j <= str1.length; j++) {
+                    if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+                        matrix[i][j] = matrix[i - 1][j - 1];
+                    } else {
+                        matrix[i][j] = Math.min(
+                            matrix[i - 1][j - 1] + 1,
+                            matrix[i][j - 1] + 1,
+                            matrix[i - 1][j] + 1
+                        );
+                    }
+                }
+            }
+            
+            return matrix[str2.length][str1.length];
+        }
+
+        function startExercise() {
+            currentWords = [...words[selectedCategory]];
+            
+            document.getElementById('setupCard').style.display = 'none';
+            document.getElementById('exerciseCard').classList.add('active');
+            
+            const title = categoryNames[selectedCategory];
+            const direction = selectedDirection === 'hebToEng' ? 'מעברית לאנגלית' : 'מאנגלית לעברית';
+            
+            document.getElementById('exerciseTitle').textContent = title;
+            document.getElementById('exerciseInfo').textContent = `${direction} | ${currentWords.length} מילים`;
+            
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            currentWords.forEach((word, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-item';
+                
+                const question = selectedDirection === 'hebToEng' ? word.hebrew : word.english;
+                
+                questionDiv.innerHTML = `
+                    <div class="question-label">${index + 1}. ${question}</div>
+                    <input type="text" 
+                           class="answer-input" 
+                           id="answer-${index}" 
+                           placeholder="הקלד את התשובה..."
+                           autocomplete="off">
+                    <div class="feedback" id="feedback-${index}" style="display: none;"></div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function submitAnswers() {
+            let correct = 0;
+            let total = currentWords.length;
+            
+            currentWords.forEach((word, index) => {
+                const input = document.getElementById(`answer-${index}`);
+                const feedback = document.getElementById(`feedback-${index}`);
+                const userAnswer = input.value.trim();
+                
+                const correctAnswer = selectedDirection === 'hebToEng' ? word.english : word.hebrew;
+                
+                if (isAnswerCorrect(userAnswer, correctAnswer)) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                    feedback.className = 'feedback correct';
+                    feedback.textContent = '✓ נכון!';
+                    feedback.style.display = 'block';
+                    correct++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                    feedback.className = 'feedback incorrect';
+                    feedback.textContent = `✗ התשובה הנכונה: ${correctAnswer}`;
+                    feedback.style.display = 'block';
+                }
+                
+                input.disabled = true;
+            });
+            
+            // Show results
+            const percentage = Math.round((correct / total) * 100);
+            document.getElementById('scoreDisplay').textContent = `${percentage}%`;
+            
+            let message = '';
+            if (percentage === 100) {
+                message = '🌟 מושלם! כל התשובות נכונות!';
+            } else if (percentage >= 80) {
+                message = '👏 מעולה! רוב התשובות נכונות!';
+            } else if (percentage >= 60) {
+                message = '👍 יפה! המשך להתאמן!';
+            } else {
+                message = '📚 המשך ללמוד, אתה משתפר!';
+            }
+            
+            message += ` (${correct}/${total} נכונות)`;
+            document.getElementById('scoreMessage').textContent = message;
+            document.getElementById('results').classList.add('active');
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function retryExercise() {
+            document.getElementById('results').classList.remove('active');
+            
+            currentWords.forEach((word, index) => {
+                const input = document.getElementById(`answer-${index}`);
+                const feedback = document.getElementById(`feedback-${index}`);
+                
+                input.value = '';
+                input.disabled = false;
+                input.classList.remove('correct', 'incorrect');
+                feedback.style.display = 'none';
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function chooseNewCategory() {
+            document.getElementById('exerciseCard').classList.remove('active');
+            document.getElementById('setupCard').style.display = 'block';
+            document.getElementById('results').classList.remove('active');
+            
+            document.getElementById('categorySelect').value = '';
+            selectedCategory = null;
+            selectedDirection = null;
+            
+            document.getElementById('hebToEngBtn').classList.remove('selected');
+            document.getElementById('engToHebBtn').classList.remove('selected');
+            document.getElementById('startBtn').disabled = true;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
